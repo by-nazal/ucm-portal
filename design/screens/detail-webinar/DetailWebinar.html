@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Webinar &amp; Pendaftaran — Fakultas Kedokteran Universitas Cakra Medika</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-light-primary text-light-on-primary border-b border-warm-gold">
+    <div class="max-w-[1280px] mx-auto px-4 md:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
+      <a href="../beranda/Beranda.html" class="flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-warm-gold rounded">
+        <div class="w-10 h-10 rounded bg-warm-gold text-on-warm-gold flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">medical_services</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-light-on-primary leading-tight" data-design-text-token="title-md">Fakultas Kedokteran</span>
+          <span class="font-body text-body-sm text-light-on-primary/80 leading-tight" data-design-text-token="body-sm">Universitas Cakra Medika</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-6">
+        <a href="../beranda/Beranda.html" class="font-label text-label-lg text-light-on-primary hover:text-warm-gold py-1 transition-colors duration-state-change" data-design-text-token="label-lg">Beranda</a>
+        <a href="../beranda/Beranda.html#program-studi" class="font-label text-label-lg text-light-on-primary hover:text-warm-gold py-1 transition-colors duration-state-change" data-design-text-token="label-lg">Program Studi</a>
+        <a href="../beranda/Beranda.html#berita" class="font-label text-label-lg text-light-on-primary hover:text-warm-gold py-1 transition-colors duration-state-change" data-design-text-token="label-lg">Berita</a>
+        <a href="../kalender-webinar/KalenderWebinar.html" class="font-label text-label-lg text-warm-gold border-b-2 border-warm-gold py-1" data-design-text-token="label-lg">Webinar</a>
+        <a href="../beranda/Beranda.html#fasilitas" class="font-label text-label-lg text-light-on-primary hover:text-warm-gold py-1 transition-colors duration-state-change" data-design-text-token="label-lg">Fasilitas</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="../dashboard-admin/DashboardAdmin.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-light-primary-container text-light-on-primary border border-warm-gold font-label text-label-lg hover:bg-warm-gold hover:text-on-warm-gold transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+          <span data-design-text-token="label-lg">Portal Admin</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-light-primary-container text-light-on-primary border border-warm-gold hover:bg-warm-gold hover:text-on-warm-gold transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" hidden class="lg:hidden border-t border-warm-gold/40 bg-light-primary px-4 py-4">
+      <nav aria-label="Navigasi seluler" class="flex flex-col gap-3">
+        <a href="../beranda/Beranda.html" class="font-label text-label-lg text-light-on-primary hover:text-warm-gold py-1.5" data-design-text-token="label-lg">Beranda</a>
+        <a href="../beranda/Beranda.html#program-studi" class="font-label text-label-lg text-light-on-primary hover:text-warm-gold py-1.5" data-design-text-token="label-lg">Program Studi</a>
+        <a href="../beranda/Beranda.html#berita" class="font-label text-label-lg text-light-on-primary hover:text-warm-gold py-1.5" data-design-text-token="label-lg">Berita</a>
+        <a href="../kalender-webinar/KalenderWebinar.html" class="font-label text-label-lg text-warm-gold py-1.5" data-design-text-token="label-lg">Webinar</a>
+        <a href="../beranda/Beranda.html#fasilitas" class="font-label text-label-lg text-light-on-primary hover:text-warm-gold py-1.5" data-design-text-token="label-lg">Fasilitas</a>
+        <a href="../dashboard-admin/DashboardAdmin.html" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 mt-2 rounded bg-warm-gold text-on-warm-gold font-label text-label-lg" data-design-text-token="label-lg">Portal Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 bg-light-surface">
+
+    <!-- Breadcrumb / Back Link -->
+    <div class="bg-light-surface-container-low border-b border-warm-gold/40 py-4">
+      <div class="max-w-[1280px] mx-auto px-4 md:px-8">
+        <a href="../kalender-webinar/KalenderWebinar.html" class="inline-flex items-center gap-2 font-label text-label-lg text-light-primary hover:text-warm-gold transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Kembali ke Kalender Webinar</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Detail Content + Sticky Registration Card -->
+    <section class="py-8 md:py-12">
+      <div class="max-w-[1280px] mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left Column: Webinar Details (8 cols) -->
+        <div class="lg:col-span-8 min-w-0 flex flex-col gap-8">
+          <div class="flex flex-col gap-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                <span class="w-2 h-2 rounded-full bg-success"></span>
+                <span data-design-text-token="label-sm">Pendaftaran Dibuka</span>
+              </span>
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-warm-gold text-on-warm-gold font-label text-label-sm" data-design-text-token="label-sm">4 SKP Kemenkes</span>
+              <span class="font-mono text-mono-md text-light-primary tabular-nums ml-auto" data-design-text-token="mono-md">Sisa 28 dari 200 kursi</span>
+            </div>
+
+            <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary text-balance" data-design-text-token="headline-lg">
+              Simposium Nasional Kardiologi Klinis: Tata Laksana Sindrom Koroner Akut
+            </h1>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">calendar_today</span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Tanggal</span>
+                  <span class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">Sabtu, 16 Jan 2027</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">schedule</span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Waktu</span>
+                  <span class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">09.00 – 12.30 WIB</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">videocam</span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Platform</span>
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Zoom Webinar Resmi</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-md overflow-hidden border border-light-outline-variant">
+            <img src="../../images/fasilitas_osce.jpg" alt="Simulasi penanganan kegawatdaruratan kardiovaskular di FK Universitas Cakra Medika" class="w-full h-56 md:h-72 object-cover">
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <h2 class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">Deskripsi Kegiatan</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+              Simposium ilmiah ini membahas pembaruan tata laksana kegawatdaruratan kardiovaskular berbasis bukti klinis terkini, mulai dari interpretasi EKG 12-sadapan di instalasi gawat darurat hingga strategi rujukan reperfusi pada sindrom koroner akut.
+            </p>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+              Kegiatan terbuka bagi dokter umum, dokter residen, perawat kegawatdaruratan, serta mahasiswa program profesi dokter di seluruh Indonesia.
+            </p>
+          </div>
+
+          <!-- Narasumber -->
+          <div class="flex flex-col gap-4 pt-4 border-t border-warm-gold/40">
+            <h2 class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">Narasumber</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+                <span class="font-headline text-title-md text-light-primary" data-design-text-token="title-md">Prof. dr. Budi Santoso, Sp.JP(K)</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Guru Besar Kardiologi FK Universitas Cakra Medika</span>
+              </div>
+              <div class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+                <span class="font-headline text-title-md text-light-primary" data-design-text-token="title-md">dr. Ardiansyah Putra, Sp.EM</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Kepala Instalasi Gawat Darurat RS Pendidikan Utama</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Susunan Acara -->
+          <div class="flex flex-col gap-4 pt-4 border-t border-warm-gold/40">
+            <h2 class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">Susunan Acara</h2>
+            <div class="border border-light-outline-variant rounded-md divide-y divide-light-outline-variant">
+              <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">09.00 – 09.20 WIB</span>
+                <span class="font-body text-body-md text-light-on-surface flex-1 sm:text-right" data-design-text-token="body-md">Pembukaan oleh Dekan FK Universitas Cakra Medika</span>
+              </div>
+              <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">09.20 – 10.45 WIB</span>
+                <span class="font-body text-body-md text-light-on-surface flex-1 sm:text-right" data-design-text-token="body-md">Sesi 1: Algoritma Triase &amp; Reperfusi Sindrom Koroner Akut</span>
+              </div>
+              <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">10.45 – 12.00 WIB</span>
+                <span class="font-body text-body-md text-light-on-surface flex-1 sm:text-right" data-design-text-token="body-md">Sesi 2: Studi Kasus EKG Gawat Darurat &amp; Diskusi Interaktif</span>
+              </div>
+              <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">12.00 – 12.30 WIB</span>
+                <span class="font-body text-body-md text-light-on-surface flex-1 sm:text-right" data-design-text-token="body-md">Evaluasi Post-Test &amp; Pengisian Presensi E-Sertifikat</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Sticky Registration Card (4 cols) -->
+        <aside class="lg:col-span-4 w-full min-w-0 lg:sticky lg:top-24">
+          <div class="bg-light-surface border-2 border-warm-gold rounded-md p-5 md:p-6 flex flex-col gap-5">
+            <div class="flex flex-col gap-1 pb-3 border-b border-warm-gold/40">
+              <span class="font-label text-label-sm text-light-primary uppercase tracking-wider" data-design-text-token="label-sm">Formulir Peserta</span>
+              <h2 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">Pendaftaran Webinar</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Gratis • Tautan Zoom dikirim otomatis ke email Anda.
+              </p>
+            </div>
+
+            <form id="webinar-reg-form" class="flex flex-col gap-4" novalidate>
+              <!-- Nama -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5 w-full min-w-0">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Nama Lengkap &amp; Gelar</span>
+                <input id="reg-nama" type="text" required placeholder="dr. Anisa Kusuma, M.Kes" class="w-full min-w-0 rounded border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+
+              <!-- Email -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5 w-full min-w-0">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Email Aktif</span>
+                <div class="relative flex items-center w-full">
+                  <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">mail</span>
+                  <input id="reg-email" type="email" inputmode="email" required placeholder="anisa@cakramedika.ac.id" class="w-full min-w-0 rounded border border-light-outline-variant bg-light-surface pl-10 pr-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </div>
+              </label>
+
+              <!-- No HP -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5 w-full min-w-0">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">No. HP (WhatsApp)</span>
+                <input id="reg-hp" type="tel" inputmode="numeric" required placeholder="081234567890" class="w-full min-w-0 rounded border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary tabular-nums">
+              </label>
+
+              <!-- Instansi -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5 w-full min-w-0">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Instansi / Afiliasi</span>
+                <input id="reg-instansi" type="text" required placeholder="RSUD / Puskesmas / Universitas" class="w-full min-w-0 rounded border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 mt-1 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-warm-gold hover:text-on-warm-gold transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Daftar Sekarang</span>
+              </button>
+
+              <div id="reg-feedback" hidden role="status" class="p-3.5 rounded bg-success-container text-on-success-container font-body text-body-sm">
+                <span data-design-text-token="body-sm">Pendaftaran berhasil dicatat. Silakan periksa email Anda untuk tautan konfirmasi webinar.</span>
+              </div>
+            </form>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer Tautan Sistem Informasi -->
+  <footer id="sistem-informasi" class="bg-light-primary text-light-on-primary pt-12 pb-8 border-t-2 border-warm-gold">
+    <div class="max-w-[1280px] mx-auto px-4 md:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-warm-gold/40">
+        <div class="md:col-span-5 flex flex-col gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded bg-warm-gold text-on-warm-gold flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">medical_services</span>
+            </div>
+            <span class="font-headline text-title-md text-light-on-primary" data-design-text-token="title-md">FK Universitas Cakra Medika</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-primary max-w-prose text-pretty" data-design-text-token="body-md">
+            Jl. Kesehatan Raya No. 45, Kampus Terpadu Cakra Medika, Yogyakarta 55281
+          </p>
+          <p class="font-body text-body-sm text-light-on-primary tabular-nums" data-design-text-token="body-sm">
+            Telp: (0274) 550-210 • Email: humas.fk@cakramedika.ac.id
+          </p>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-3">
+          <h3 class="font-headline text-title-sm text-warm-gold" data-design-text-token="title-sm">Tautan Sistem Informasi</h3>
+          <ul class="flex flex-col gap-2">
+            <li><a href="#siakad" class="font-body text-body-md text-light-on-primary hover:text-warm-gold transition-colors duration-state-change" data-design-text-token="body-md">SIAKAD — Sistem Informasi Akademik</a></li>
+            <li><a href="#lms" class="font-body text-body-md text-light-on-primary hover:text-warm-gold transition-colors duration-state-change" data-design-text-token="body-md">E-Learning Medika (LMS Blok)</a></li>
+            <li><a href="#ejournal" class="font-body text-body-md text-light-on-primary hover:text-warm-gold transition-colors duration-state-change" data-design-text-token="body-md">Perpustakaan Digital &amp; E-Journal</a></li>
+            <li><a href="#simlitabmas" class="font-body text-body-md text-light-on-primary hover:text-warm-gold transition-colors duration-state-change" data-design-text-token="body-md">Sistem Informasi Penelitian &amp; Pengabdian</a></li>
+            <li><a href="#tracer" class="font-body text-body-md text-light-on-primary hover:text-warm-gold transition-colors duration-state-change" data-design-text-token="body-md">Portal Alumni &amp; Tracer Study</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-3">
+          <h3 class="font-headline text-title-sm text-warm-gold" data-design-text-token="title-sm">Navigasi Portal</h3>
+          <ul class="flex flex-col gap-2">
+            <li><a href="../beranda/Beranda.html#berita" class="font-body text-body-md text-light-on-primary hover:text-warm-gold transition-colors duration-state-change" data-design-text-token="body-md">Daftar &amp; Detail Berita</a></li>
+            <li><a href="../kalender-webinar/KalenderWebinar.html" class="font-body text-body-md text-light-on-primary hover:text-warm-gold transition-colors duration-state-change" data-design-text-token="body-md">Kalender &amp; Pendaftaran Webinar</a></li>
+            <li><a href="../beranda/Beranda.html#program-studi" class="font-body text-body-md text-light-on-primary hover:text-warm-gold transition-colors duration-state-change" data-design-text-token="body-md">Program Studi &amp; Kurikulum</a></li>
+            <li><a href="../dashboard-admin/DashboardAdmin.html" class="font-body text-body-md text-light-on-primary hover:text-warm-gold transition-colors duration-state-change" data-design-text-token="body-md">Dashboard Admin Portal</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <p class="font-body text-body-sm text-light-on-primary" data-design-text-token="body-sm">
+          © 2026 Fakultas Kedokteran Universitas Cakra Medika. Seluruh hak cipta dilindungi.
+        </p>
+        <p class="font-body text-body-sm text-light-on-primary" data-design-text-token="body-sm">
+          Layanan Informasi Publik • Kebijakan Privasi
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          var isHidden = mobileMenu.hasAttribute('hidden');
+          if (isHidden) {
+            mobileMenu.removeAttribute('hidden');
+            menuBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileMenu.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var form = document.getElementById('webinar-reg-form');
+      var feedback = document.getElementById('reg-feedback');
+      if (form && feedback) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          feedback.removeAttribute('hidden');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin — Fakultas Kedokteran Universitas Cakra Medika</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased min-h-screen flex flex-col lg:flex-row">
+
+  <!-- Desktop Sidebar Navigation -->
+  <aside class="hidden lg:flex lg:w-64 lg:shrink-0 min-h-screen bg-light-primary text-light-on-primary flex-col justify-between border-r border-warm-gold">
+    <div class="flex flex-col gap-6 p-5">
+      <a href="../beranda/Beranda.html" class="flex items-center gap-3 pb-4 border-b border-warm-gold/40">
+        <div class="w-9 h-9 rounded bg-warm-gold text-on-warm-gold flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">medical_services</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-sm text-light-on-primary leading-tight" data-design-text-token="title-sm">Admin Portal FK</span>
+          <span class="font-body text-body-sm text-light-on-primary/80 leading-tight" data-design-text-token="body-sm">Universitas Cakra Medika</span>
+        </div>
+      </a>
+
+      <nav aria-label="Menu admin" class="flex flex-col gap-1.5">
+        <a href="#ringkasan" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-warm-gold text-on-warm-gold font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg">Ringkasan</span>
+        </a>
+        <a href="#kelola-webinar" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary hover:bg-light-primary-container hover:text-warm-gold font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_note</span>
+          <span data-design-text-token="label-lg">Kelola Webinar</span>
+        </a>
+        <a href="#daftar-peserta" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary hover:bg-light-primary-container hover:text-warm-gold font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+          <span data-design-text-token="label-lg">Daftar Peserta</span>
+        </a>
+        <a href="#kelola-berita" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary hover:bg-light-primary-container hover:text-warm-gold font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">newspaper</span>
+          <span data-design-text-token="label-lg">Kelola Berita</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-5 border-t border-warm-gold/40 flex flex-col gap-3">
+      <div class="flex flex-col">
+        <span class="font-label text-label-md text-light-on-primary" data-design-text-token="label-md">Admin Humas FK</span>
+        <span class="font-body text-body-sm text-light-on-primary/80" data-design-text-token="body-sm">humas.fk@cakramedika.ac.id</span>
+      </div>
+      <a href="../beranda/Beranda.html" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded border border-warm-gold text-light-on-primary font-label text-label-md hover:bg-warm-gold hover:text-on-warm-gold transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        <span data-design-text-token="label-md">Kembali ke Portal</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Mobile Admin Header -->
+  <header class="lg:hidden sticky top-0 z-40 bg-light-primary text-light-on-primary border-b border-warm-gold">
+    <div class="px-4 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded bg-warm-gold text-on-warm-gold flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+        </div>
+        <span class="font-headline text-title-md text-light-on-primary" data-design-text-token="title-md">Dashboard Admin</span>
+      </div>
+      <button id="admin-menu-btn" type="button" aria-label="Buka menu admin" aria-expanded="false" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-primary-container text-light-on-primary border border-warm-gold">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+      </button>
+    </div>
+    <div id="admin-mobile-menu" hidden class="border-t border-warm-gold/40 bg-light-primary px-4 py-3">
+      <nav aria-label="Navigasi admin seluler" class="flex flex-col gap-2">
+        <a href="#ringkasan" class="font-label text-label-lg text-warm-gold py-1.5" data-design-text-token="label-lg">Ringkasan</a>
+        <a href="#kelola-webinar" class="font-label text-label-lg text-light-on-primary py-1.5" data-design-text-token="label-lg">Kelola Webinar</a>
+        <a href="#daftar-peserta" class="font-label text-label-lg text-light-on-primary py-1.5" data-design-text-token="label-lg">Daftar Peserta</a>
+        <a href="../beranda/Beranda.html" class="font-label text-label-lg text-light-on-primary py-1.5" data-design-text-token="label-lg">Kembali ke Portal</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 min-w-0 p-4 md:p-8 flex flex-col gap-8">
+
+    <!-- Top Action Bar -->
+    <div id="ringkasan" class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-warm-gold/40">
+      <div class="flex flex-col gap-1">
+        <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Panel Pengelola Portal</span>
+        <h1 class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">Ringkasan Webinar &amp; Peserta</h1>
+      </div>
+      <a href="../detail-webinar/DetailWebinar.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-warm-gold hover:text-on-warm-gold transition-colors duration-state-change self-start sm:self-auto">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+        <span data-design-text-token="label-lg">Tambah Webinar</span>
+      </a>
+    </div>
+
+    <!-- Metric Cards -->
+    <section aria-label="Metrik ringkasan" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div class="bg-light-surface border border-light-outline-variant rounded-md p-5 flex flex-col gap-1">
+        <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Webinar Aktif</span>
+        <span class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">3</span>
+        <span class="font-body text-body-sm text-success" data-design-text-token="body-sm">2 dibuka, 1 kuota penuh</span>
+      </div>
+      <div class="bg-light-surface border border-light-outline-variant rounded-md p-5 flex flex-col gap-1">
+        <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Total Peserta Terdaftar</span>
+        <span class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">378</span>
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Periode Desember 2026 – Feb 2027</span>
+      </div>
+      <div class="bg-light-surface border border-light-outline-variant rounded-md p-5 flex flex-col gap-1">
+        <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Sisa Kuota Tersedia</span>
+        <span class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">92</span>
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Dari total 470 kursi aktif</span>
+      </div>
+      <div class="bg-light-surface border border-light-outline-variant rounded-md p-5 flex flex-col gap-1">
+        <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Berita Terbit Bulan Ini</span>
+        <span class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">12</span>
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">3 menunggu tinjauan</span>
+      </div>
+    </section>
+
+    <!-- Tabel Kelola Webinar -->
+    <section id="kelola-webinar" class="bg-light-surface border border-light-outline-variant rounded-md flex flex-col overflow-hidden">
+      <div class="p-5 border-b border-warm-gold/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-col gap-0.5">
+          <h2 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">Kelola Jadwal Webinar</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Geser tabel ke samping pada layar 360px untuk melihat seluruh kolom.</p>
+        </div>
+      </div>
+
+      <div class="w-full overflow-x-auto">
+        <table class="w-full min-w-[680px] text-left border-collapse">
+          <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+            <tr>
+              <th class="px-5 py-3.5 font-label text-label-md text-light-primary" data-design-text-token="label-md">Judul Webinar</th>
+              <th class="px-5 py-3.5 font-label text-label-md text-light-primary" data-design-text-token="label-md">Tanggal</th>
+              <th class="px-5 py-3.5 font-label text-label-md text-light-primary" data-design-text-token="label-md">Kuota</th>
+              <th class="px-5 py-3.5 font-label text-label-md text-light-primary" data-design-text-token="label-md">Status</th>
+              <th class="px-5 py-3.5 font-label text-label-md text-light-primary text-right" data-design-text-token="label-md">Aksi</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant">
+            <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <td class="px-5 py-4 font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Simposium Nasional Kardiologi Klinis</td>
+              <td class="px-5 py-4 font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">16 Jan 2027</td>
+              <td class="px-5 py-4 font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">172 / 200</td>
+              <td class="px-5 py-4">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Dibuka</span>
+              </td>
+              <td class="px-5 py-4 text-right">
+                <a href="#daftar-peserta" class="font-label text-label-md text-light-primary hover:text-warm-gold transition-colors duration-state-change" data-design-text-token="label-md">Lihat Peserta</a>
+              </td>
+            </tr>
+            <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <td class="px-5 py-4 font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Kuliah Pakar Imunologi Tropis</td>
+              <td class="px-5 py-4 font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">27 Jan 2027</td>
+              <td class="px-5 py-4 font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">86 / 150</td>
+              <td class="px-5 py-4">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Dibuka</span>
+              </td>
+              <td class="px-5 py-4 text-right">
+                <a href="#daftar-peserta" class="font-label text-label-md text-light-primary hover:text-warm-gold transition-colors duration-state-change" data-design-text-token="label-md">Lihat Peserta</a>
+              </td>
+            </tr>
+            <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <td class="px-5 py-4 font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Lokakarya Penulisan Artikel Jurnal Q1</td>
+              <td class="px-5 py-4 font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">6 Feb 2027</td>
+              <td class="px-5 py-4 font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">120 / 120</td>
+              <td class="px-5 py-4">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Penuh</span>
+              </td>
+              <td class="px-5 py-4 text-right">
+                <a href="#daftar-peserta" class="font-label text-label-md text-light-primary hover:text-warm-gold transition-colors duration-state-change" data-design-text-token="label-md">Lihat Peserta</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tabel Daftar Peserta Terbaru -->
+    <section id="daftar-peserta" class="bg-light-surface border border-light-outline-variant rounded-md flex flex-col overflow-hidden">
+      <div class="p-5 border-b border-warm-gold/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-col gap-0.5">
+          <h2 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">Daftar Peserta Webinar</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Simposium Nasional Kardiologi Klinis • 16 Januari 2027</p>
+        </div>
+      </div>
+
+      <div class="w-full overflow-x-auto">
+        <table class="w-full min-w-[680px] text-left border-collapse">
+          <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+            <tr>
+              <th class="px-5 py-3.5 font-label text-label-md text-light-primary" data-design-text-token="label-md">Nama Peserta</th>
+              <th class="px-5 py-3.5 font-label text-label-md text-light-primary" data-design-text-token="label-md">Email</th>
+              <th class="px-5 py-3.5 font-label text-label-md text-light-primary" data-design-text-token="label-md">No. HP</th>
+              <th class="px-5 py-3.5 font-label text-label-md text-light-primary" data-design-text-token="label-md">Instansi</th>
+              <th class="px-5 py-3.5 font-label text-label-md text-light-primary" data-design-text-token="label-md">Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant">
+            <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <td class="px-5 py-4 font-body text-body-md text-light-on-surface" data-design-text-token="body-md">dr. Anisa Kusuma, M.Kes</td>
+              <td class="px-5 py-4 font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">anisa.kusuma@rsud.go.id</td>
+              <td class="px-5 py-4 font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">081234567890</td>
+              <td class="px-5 py-4 font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">RSUD Dr. Sardjito</td>
+              <td class="px-5 py-4">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Terverifikasi</span>
+              </td>
+            </tr>
+            <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <td class="px-5 py-4 font-body text-body-md text-light-on-surface" data-design-text-token="body-md">dr. Rizky Maulana</td>
+              <td class="px-5 py-4 font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">rizky.maulana@puskesmas.id</td>
+              <td class="px-5 py-4 font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">081398765432</td>
+              <td class="px-5 py-4 font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Puskesmas Sleman Tengah</td>
+              <td class="px-5 py-4">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Terverifikasi</span>
+              </td>
+            </tr>
+            <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <td class="px-5 py-4 font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Clarissa Wijaya, S.Ked</td>
+              <td class="px-5 py-4 font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">clarissa.w@cakramedika.ac.id</td>
+              <td class="px-5 py-4 font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">085711223344</td>
+              <td class="px-5 py-4 font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">FK Universitas Cakra Medika</td>
+              <td class="px-5 py-4">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Menunggu</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('admin-menu-btn');
+      var menu = document.getElementById('admin-mobile-menu');
+      if (btn && menu) {
+        btn.addEventListener('click', function () {
+          var isHidden = menu.hasAttribute('hidden');
+          if (isHidden) {
+            menu.removeAttribute('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+          } else {
+            menu.setAttribute('hidden', '');
+            btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

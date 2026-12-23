@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Badge — Cakra Medika Academic Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface p-8 max-w-5xl mx-auto font-body">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-light-on-surface mb-2" data-design-text-token="headline-lg">Badge</h1>
+    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+      Penanda kategori berita, status akreditasi, jumlah notifikasi, dan status kuota pendaftaran webinar.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2" data-design-text-token="headline-md">numeric &amp; status</h2>
+    <p class="font-body text-body-sm text-light-on-surface-variant mb-6" data-design-text-token="body-sm">
+      Menampilkan jumlah pengumuman baru atau label status singkat pada kartu dan tabel.
+    </p>
+    <div class="flex flex-wrap items-center gap-4">
+      <!-- COMPONENT: badge-numeric -->
+      <span
+        data-component-id="badge-numeric"
+        data-component-type="badge"
+        data-component-variant="numeric"
+        role="status"
+        class="inline-flex items-center justify-center min-w-[24px] h-6 px-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums"
+      >
+        <span data-design-text-token="label-sm">3</span>
+      </span>
+
+      <!-- COMPONENT: badge-status -->
+      <span
+        data-component-id="badge-status"
+        data-component-type="badge"
+        data-component-variant="status"
+        role="status"
+        class="inline-flex items-center px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm"
+      >
+        <span data-design-text-token="label-sm">Akademik</span>
+      </span>
+
+      <!-- COMPONENT: badge-success -->
+      <span
+        data-component-id="badge-success"
+        data-component-type="badge"
+        data-component-variant="success"
+        role="status"
+        class="inline-flex items-center px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm"
+      >
+        <span data-design-text-token="label-sm">Pendaftaran Dibuka</span>
+      </span>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2" data-design-text-token="headline-md">dot</h2>
+    <p class="font-body text-body-sm text-light-on-surface-variant mb-6" data-design-text-token="body-sm">
+      Indikator titik kecil untuk menandai pembaruan pengumuman atau pesan belum terbaca.
+    </p>
+    <div class="flex flex-wrap items-center gap-4">
+      <!-- COMPONENT: badge-dot -->
+      <span
+        data-component-id="badge-dot"
+        data-component-type="badge"
+        data-component-variant="dot"
+        role="status"
+        aria-label="Pembaruan baru"
+        class="inline-block w-2.5 h-2.5 rounded-full bg-light-primary"
+      >
+      </span>
+    </div>
+  </section>
+
+</body>
+</html>

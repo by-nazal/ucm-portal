@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card — Cakra Medika Academic Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface p-8 max-w-5xl mx-auto font-body">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-light-on-surface mb-2" data-design-text-token="headline-lg">Card</h1>
+    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+      Wadah modular untuk menampilkan berita fakultas, program studi, fasilitas laboratorium, pengumuman, dan testimoni.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2" data-design-text-token="headline-md">elevated</h2>
+    <p class="font-body text-body-sm text-light-on-surface-variant mb-6" data-design-text-token="body-sm">
+      Kartu informasi standar dengan garis tepi halus dan latar putih bersih untuk berita, fasilitas, atau profil program studi.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- COMPONENT: card-elevated -->
+      <article
+        data-component-id="card-elevated"
+        data-component-type="card"
+        data-component-variant="elevated"
+        class="flex flex-col bg-light-surface border border-light-outline-variant rounded-md overflow-hidden"
+      >
+        <div class="p-6 flex flex-col gap-3">
+          <header class="flex flex-col gap-1">
+            <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Laboratorium Keterampilan Klinis</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Gedung Pendidikan Terpadu Lantai 3</p>
+          </header>
+          <div>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Dilengkapi manekin simulasi pasien berstandar OSCE nasional untuk melatih kompetensi pemeriksaan fisik dan tindakan medis dasar.
+            </p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2" data-design-text-token="headline-md">action</h2>
+    <p class="font-body text-body-sm text-light-on-surface-variant mb-6" data-design-text-token="body-sm">
+      Kartu dengan baris tombol aksi eksplisit di bagian bawah, cocok untuk agenda webinar atau pengumuman penting.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- COMPONENT: card-action -->
+      <article
+        data-component-id="card-action"
+        data-component-type="card"
+        data-component-variant="action"
+        class="flex flex-col justify-between bg-light-surface border border-light-outline-variant rounded-md p-6 gap-4"
+      >
+        <div class="flex flex-col gap-2">
+          <header class="flex flex-col gap-1">
+            <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Simposium Nasional Kardiologi Klinis</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Sabtu, 16 Januari 2027 • 09.00 WIB</p>
+          </header>
+          <div>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Pembaruan tata laksana kegawatdaruratan kardiovaskular berbasis bukti ilmiah untuk dokter umum dan mahasiswa profesi.
+            </p>
+          </div>
+        </div>
+        <footer class="pt-2 border-t border-light-outline-variant flex items-center justify-end gap-3">
+          <button type="button" class="inline-flex items-center justify-center px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Daftar Webinar</span>
+          </button>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2" data-design-text-token="headline-md">interactive</h2>
+    <p class="font-body text-body-sm text-light-on-surface-variant mb-6" data-design-text-token="body-sm">
+      Kartu tautan yang seluruh permukaannya dapat diklik untuk membuka detail berita atau halaman program studi.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- COMPONENT: card-interactive -->
+      <a
+        href="#berita-detail"
+        data-component-id="card-interactive"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="group flex flex-col bg-light-surface border border-light-outline-variant rounded-md p-6 gap-3 hover:bg-light-surface-container-low focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change"
+      >
+        <header class="flex flex-col gap-1">
+          <h3 class="font-headline text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-lg">FK Cakra Medika Raih Akreditasi Unggul LAM-PTKes</h3>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">21 Desember 2026</p>
+        </header>
+        <div>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Program Studi Sarjana Kedokteran dan Profesi Dokter resmi meraih peringkat akreditasi Unggul untuk periode lima tahun mendatang.
+          </p>
+        </div>
+      </a>
+
+      <!-- COMPONENT: card-interactive-2 -->
+      <div
+        role="button"
+        tabindex="0"
+        data-component-id="card-interactive-2"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="flex flex-col bg-light-surface-container-low border border-light-outline-variant rounded-md p-6 gap-3 hover:bg-light-surface-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change cursor-pointer"
+      >
+        <header class="flex flex-col gap-1">
+          <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Jadwal Yudisium Periode Genap</h3>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Pengumuman Akademik</p>
+        </header>
+        <div>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Klik untuk melihat daftar kelengkapan berkas dan jadwal verifikasi yudisium mahasiswa tingkat akhir.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
