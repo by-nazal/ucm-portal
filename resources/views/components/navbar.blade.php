@@ -30,11 +30,27 @@
         </nav>
 
         <div class="flex items-center gap-3">
-            <a href="#"
-               class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-light-primary-container text-light-on-primary border border-warm-gold font-label text-label-lg hover:bg-warm-gold hover:text-on-warm-gold transition-colors duration-state-change">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
-                <span>Login Admin</span>
-            </a>
+            @auth
+                <a href="{{ route('admin.dashboard') }}"
+                   class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-light-primary-container text-light-on-primary border border-warm-gold font-label text-label-lg hover:bg-warm-gold hover:text-on-warm-gold transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+                    <span>Dashboard Admin</span>
+                </a>
+                <form method="POST" action="{{ route('logout') }}" class="hidden sm:block">
+                    @csrf
+                    <button type="submit"
+                            class="inline-flex items-center justify-center gap-gutter-sm px-3.5 py-2 rounded border border-light-on-primary/50 text-light-on-primary font-label text-label-lg hover:bg-warm-gold hover:text-on-warm-gold transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+                        <span>Logout</span>
+                    </button>
+                </form>
+            @else
+                <a href="{{ route('login') }}"
+                   class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-light-primary-container text-light-on-primary border border-warm-gold font-label text-label-lg hover:bg-warm-gold hover:text-on-warm-gold transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+                    <span>Login Admin</span>
+                </a>
+            @endauth
             <button type="button"
                     @click="open = !open"
                     :aria-expanded="open.toString()"
@@ -53,10 +69,24 @@
                     {{ $item['label'] }}
                 </a>
             @endforeach
-            <a href="#" @click="open = false"
-               class="inline-flex items-center justify-center gap-2 px-4 py-2.5 mt-2 rounded bg-warm-gold text-on-warm-gold font-label text-label-lg">
-                Login Admin
-            </a>
+            @auth
+                <a href="{{ route('admin.dashboard') }}" @click="open = false"
+                   class="inline-flex items-center justify-center gap-2 px-4 py-2.5 mt-2 rounded bg-warm-gold text-on-warm-gold font-label text-label-lg">
+                    Dashboard Admin
+                </a>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit"
+                            class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded border border-light-on-primary/50 text-light-on-primary font-label text-label-lg">
+                        Logout
+                    </button>
+                </form>
+            @else
+                <a href="{{ route('login') }}" @click="open = false"
+                   class="inline-flex items-center justify-center gap-2 px-4 py-2.5 mt-2 rounded bg-warm-gold text-on-warm-gold font-label text-label-lg">
+                    Login Admin
+                </a>
+            @endauth
         </nav>
     </div>
 </header>

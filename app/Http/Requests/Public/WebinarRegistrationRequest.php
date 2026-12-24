@@ -14,32 +14,32 @@ class WebinarRegistrationRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'nama_lengkap' => ['required', 'string', 'max:120'],
+            'name' => ['required', 'string', 'max:120'],
             'email' => ['required', 'email', 'max:120'],
-            'nomor_hp' => ['required', 'string', 'max:30', 'regex:/^[0-9+\-\s()]+$/'],
-            'instansi_status' => ['required', 'string', 'max:120'],
+            'phone' => ['required', 'string', 'max:30', 'regex:/^[0-9+\-\s()]+$/'],
+            'institution' => ['required', 'string', 'max:120'],
         ];
     }
 
     public function attributes(): array
     {
         return [
-            'nama_lengkap' => 'nama lengkap',
+            'name' => 'nama lengkap',
             'email' => 'email',
-            'nomor_hp' => 'nomor HP',
-            'instansi_status' => 'instansi/status',
+            'phone' => 'nomor HP',
+            'institution' => 'instansi/status',
         ];
     }
 
     public function messages(): array
     {
         return [
-            'nama_lengkap.required' => 'Nama lengkap wajib diisi.',
+            'name.required' => 'Nama lengkap wajib diisi.',
             'email.required' => 'Email wajib diisi.',
             'email.email' => 'Format email tidak valid.',
-            'nomor_hp.required' => 'Nomor HP wajib diisi.',
-            'nomor_hp.regex' => 'Nomor HP hanya boleh berisi angka dan tanda + - ( ).',
-            'instansi_status.required' => 'Instansi atau status wajib diisi.',
+            'phone.required' => 'Nomor HP wajib diisi.',
+            'phone.regex' => 'Nomor HP hanya boleh berisi angka dan tanda + - ( ).',
+            'institution.required' => 'Instansi atau status wajib diisi.',
         ];
     }
 }

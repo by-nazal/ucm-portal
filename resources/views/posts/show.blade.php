@@ -1,4 +1,4 @@
-﻿<x-layouts.app :title="$post['title']" :metaDescription="$post['excerpt']">
+﻿<x-layouts.app :title="$post->title" :metaDescription="$post->excerpt">
 
     <div class="bg-light-surface-container-low border-b border-warm-gold/40 py-4">
         <div class="max-w-[1280px] mx-auto px-4 md:px-8">
@@ -15,22 +15,24 @@
                 <div class="flex flex-col gap-3">
                     <div class="flex flex-wrap items-center gap-2">
                         <span class="inline-flex items-center px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
-                            {{ $post['category'] }}
+                            {{ $post->category }}
                         </span>
-                        <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">{{ $post['date'] }}</span>
+                        <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">{{ $post->date }}</span>
                     </div>
                     <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary text-balance">
-                        {{ $post['title'] }}
+                        {{ $post->title }}
                     </h1>
-                    <p class="font-body text-body-md text-light-on-surface-variant">Oleh {{ $post['author'] }}</p>
+                    <p class="font-body text-body-md text-light-on-surface-variant">Oleh Humas FK UCM</p>
                 </div>
 
-                <div class="rounded-md overflow-hidden border border-light-outline-variant">
-                    <img src="{{ asset($post['image']) }}" alt="{{ $post['title'] }}" class="w-full h-64 md:h-[420px] object-cover">
-                </div>
+                @if ($post->image)
+                    <div class="rounded-md overflow-hidden border border-light-outline-variant">
+                        <img src="{{ asset($post->image) }}" alt="{{ $post->title }}" class="w-full h-64 md:h-[420px] object-cover">
+                    </div>
+                @endif
 
                 <div class="flex flex-col gap-4 max-w-prose">
-                    @foreach (preg_split("/\n\s*\n/", trim($post['body'])) as $paragraph)
+                    @foreach (preg_split("/\n\s*\n/", trim($post->content)) as $paragraph)
                         <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">{{ $paragraph }}</p>
                     @endforeach
                 </div>
@@ -41,9 +43,9 @@
                     <h2 class="font-headline text-title-lg text-light-primary">Berita Lainnya</h2>
                     <div class="mt-4 flex flex-col divide-y divide-light-outline-variant">
                         @foreach ($related as $item)
-                            <a href="{{ route('posts.show', $item['slug']) }}" class="py-4 flex flex-col gap-1 hover:bg-light-surface-container transition-colors duration-state-change -mx-2 px-2 rounded">
-                                <span class="font-label text-label-sm text-light-primary">{{ $item['category'] }} · {{ $item['date'] }}</span>
-                                <span class="font-headline text-title-sm text-light-on-surface">{{ $item['title'] }}</span>
+                            <a href="{{ route('posts.show', $item->slug) }}" class="py-4 flex flex-col gap-1 hover:bg-light-surface-container transition-colors duration-state-change -mx-2 px-2 rounded">
+                                <span class="font-label text-label-sm text-light-primary">{{ $item->category }} · {{ $item->date }}</span>
+                                <span class="font-headline text-title-sm text-light-on-surface">{{ $item->title }}</span>
                             </a>
                         @endforeach
                     </div>

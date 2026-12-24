@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
+use App\Models\News;
+use App\Models\Webinar;
 use Illuminate\Contracts\View\View;
 
 class HomeController extends Controller
@@ -53,63 +55,41 @@ class HomeController extends Controller
             ],
         ];
 
-        $latestPosts = [
-            [
-                'slug' => 'fk-cakra-medika-raih-akreditasi-unggul-lam-ptkes',
-                'category' => 'Akademik',
-                'date' => '21 Desember 2026',
-                'title' => 'FK Cakra Medika Raih Akreditasi Unggul LAM-PTKes',
-                'excerpt' => 'Penilaian tertinggi diraih pada aspek kurikulum klinik dan tata kelola mutu pendidikan dokter.',
-                'image' => 'images/berita_akreditasi.jpg',
-            ],
-            [
-                'slug' => 'tim-riset-biomedis-kembangkan-uji-cepat-infeksi-tropis',
-                'category' => 'Penelitian',
-                'date' => '17 Desember 2026',
-                'title' => 'Tim Riset Biomedis Kembangkan Uji Cepat Infeksi Tropis',
-                'excerpt' => 'Inovasi deteksi dini berbasis biomarker ini telah memasuki tahap uji validasi di tiga rumah sakit jejaring.',
-                'image' => 'images/berita_riset.jpg',
-            ],
-            [
-                'slug' => 'bakti-kesehatan-gratis-layani-620-warga-pesisir',
-                'category' => 'Pengabdian',
-                'date' => '12 Desember 2026',
-                'title' => 'Bakti Kesehatan Gratis Layani 620 Warga Pesisir',
-                'excerpt' => 'Sebanyak 45 dokter muda dan dosen pembimbing klinik melaksanakan skrining hipertensi dan diabetes melitus.',
-                'image' => 'images/berita_pengabdian.jpg',
-            ],
-        ];
+        $latestPosts = News::query()
+            ->where('category', '!=', 'Pengumuman')
+            ->where('published_at', '<=', now())
+            ->latest('published_at')
+            ->limit(3)
+            ->get();
 
-        $announcements = [
-            [
-                'badge' => 'Akademik',
+        $announcements = News::query()
+            ->where('category', 'Pengumuman')
+            ->where('published_at', '<=', now())
+            ->latest('published_at')
+            ->limit(3)
+            ->get()
+            ->map(fn (News $item): array => [
+                'badge' => $item->category,
                 'badge_style' => 'neutral',
-                'date' => '23 Des 2026',
-                'title' => 'Jadwal Registrasi Ulang Mahasiswa Profesi Dokter Semester Genap 2026/2027',
-                'url' => route('posts.show', 'jadwal-registrasi-ulang-mahasiswa-profesi-dokter-semester-genap-2026-2027'),
-            ],
-            [
+                'date' => $item->date_short,
+                'title' => $item->title,
+                'url' => route('posts.show', $item->slug),
+            ]);
+
+        $openWebinar = Webinar::query()
+            ->where('status', 'dibuka')
+            ->orderBy('date')
+            ->first();
+
+        if ($openWebinar) {
+            $announcements->splice(1, 0, [[
                 'badge' => 'Webinar Dibuka',
                 'badge_style' => 'success',
-                'date' => '16 Jan 2027',
-                'title' => 'Simposium Nasional Kardiologi Klinis (4 SKP Kemenkes) — Daftar Peserta',
-                'url' => route('webinars.show', 'simposium-nasional-kardiologi-klinis'),
-            ],
-            [
-                'badge' => 'Beasiswa',
-                'badge_style' => 'neutral',
-                'date' => '19 Des 2026',
-                'title' => 'Pembukaan Pengajuan Beasiswa Riset Mahasiswa S1 & Magister Biomedis',
-                'url' => route('posts.show', 'pembukaan-pengajuan-beasiswa-riset-mahasiswa-s1-dan-magister-biomedis'),
-            ],
-            [
-                'badge' => 'Yudisium',
-                'badge_style' => 'neutral',
-                'date' => '14 Des 2026',
-                'title' => 'Pengumuman Hasil Uji Kompetensi Mahasiswa Program Profesi Dokter',
-                'url' => route('posts.show', 'pengumuman-hasil-uji-kompetensi-mahasiswa-program-profesi-dokter'),
-            ],
-        ];
+                'date' => $openWebinar->date_short,
+                'title' => $openWebinar->title . ' (' . $openWebinar->skp . ') — Daftar Peserta',
+                'url' => route('webinars.show', $openWebinar->slug),
+            ]]);
+        }
 
         $visionMission = [
             'vision' => 'Menjadi fakultas kedokteran unggul yang menghasilkan dokter humanis, kompeten, dan berdaya saing global berbasis riset serta pengabdian kepada masyarakat pada tahun 2035.',

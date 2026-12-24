@@ -48,9 +48,9 @@
             <div class="lg:col-span-8 flex flex-col gap-5">
                 @forelse ($webinars as $webinar)
                     @php
-                        $isOpen = $webinar['status'] === 'dibuka';
-                        $isFull = $webinar['status'] === 'penuh';
-                        $isDone = $webinar['status'] === 'selesai';
+                        $isOpen = $webinar->status === 'dibuka';
+                        $isFull = $webinar->status === 'penuh';
+                        $isDone = $webinar->status === 'selesai';
                     @endphp
                     <article class="rounded-md p-5 md:p-6 flex flex-col gap-5 border transition-colors duration-state-change {{ $isDone ? 'bg-light-surface-container-low border-light-outline-variant opacity-90' : ($isFull ? 'bg-light-surface-container-low border-light-outline-variant' : 'bg-light-surface border-light-outline-variant hover:border-warm-gold') }}">
                         <div class="flex flex-wrap items-center justify-between gap-3">
@@ -58,58 +58,58 @@
                                 @if ($isOpen)
                                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
                                         <span class="w-2 h-2 rounded-full bg-success"></span>
-                                        <span>{{ $webinar['status_label'] }}</span>
+                                        <span>{{ $webinar->status_label }}</span>
                                     </span>
-                                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-warm-gold text-on-warm-gold font-label text-label-sm">{{ $webinar['skp'] }}</span>
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-warm-gold text-on-warm-gold font-label text-label-sm">{{ $webinar->skp }}</span>
                                 @elseif ($isFull)
                                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
                                         <span class="w-2 h-2 rounded-full bg-warning"></span>
-                                        <span>{{ $webinar['status_label'] }}</span>
+                                        <span>{{ $webinar->status_label }}</span>
                                     </span>
-                                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">{{ $webinar['skp'] }}</span>
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">{{ $webinar->skp }}</span>
                                 @else
-                                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">{{ $webinar['status_label'] }}</span>
-                                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">{{ $webinar['skp'] }}</span>
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">{{ $webinar->status_label }}</span>
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">{{ $webinar->skp }}</span>
                                 @endif
                             </div>
-                            <span class="font-mono text-mono-md tabular-nums {{ $isFull ? 'text-warning' : ($isDone ? 'text-light-on-surface-variant' : 'text-light-primary') }}">{{ $webinar['quota_text'] }}</span>
+                            <span class="font-mono text-mono-md tabular-nums {{ $isFull ? 'text-warning' : ($isDone ? 'text-light-on-surface-variant' : 'text-light-primary') }}">{{ $webinar->quota_text }}</span>
                         </div>
 
                         <div class="flex flex-col gap-2">
                             <h2 class="font-headline text-title-lg text-light-primary text-balance">
-                                <a href="{{ route('webinars.show', $webinar['slug']) }}" class="hover:text-warm-gold transition-colors duration-state-change">{{ $webinar['title'] }}</a>
+                                <a href="{{ route('webinars.show', $webinar->slug) }}" class="hover:text-warm-gold transition-colors duration-state-change">{{ $webinar->title }}</a>
                             </h2>
-                            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">{{ $webinar['excerpt'] }}</p>
+                            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">{{ Str::limit($webinar->description, 160) }}</p>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t {{ $isOpen ? 'border-warm-gold/40' : 'border-light-outline-variant' }}">
                             <div class="flex items-center gap-2 text-light-on-surface-variant">
                                 <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">calendar_today</span>
-                                <span class="font-body text-body-sm tabular-nums">{{ $webinar['date'] }}</span>
+                                <span class="font-body text-body-sm tabular-nums">{{ $webinar->date }}</span>
                             </div>
                             <div class="flex items-center gap-2 text-light-on-surface-variant">
                                 <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">schedule</span>
-                                <span class="font-body text-body-sm tabular-nums">{{ $webinar['time'] }}</span>
+                                <span class="font-body text-body-sm tabular-nums">{{ $webinar->time }}</span>
                             </div>
                             <div class="flex items-center gap-2 text-light-on-surface-variant">
                                 <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">{{ $isDone ? 'inventory_2' : 'videocam' }}</span>
-                                <span class="font-body text-body-sm">{{ $isDone ? 'Arsip Materi Tersedia' : $webinar['location'] }}</span>
+                                <span class="font-body text-body-sm">{{ $isDone ? 'Arsip Materi Tersedia' : $webinar->location }}</span>
                             </div>
                         </div>
 
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
-                            <span class="font-body text-body-sm text-light-on-surface-variant">Narasumber: {{ $webinar['speaker'] }}</span>
+                            <span class="font-body text-body-sm text-light-on-surface-variant">Narasumber: {{ $webinar->speaker }}</span>
                             @if ($isOpen)
-                                <a href="{{ route('webinars.show', $webinar['slug']) }}" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-warm-gold text-on-warm-gold font-label text-label-lg hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change shrink-0">
+                                <a href="{{ route('webinars.show', $webinar->slug) }}" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-warm-gold text-on-warm-gold font-label text-label-lg hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change shrink-0">
                                     <span>Detail &amp; Daftar</span>
                                     <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
                                 </a>
                             @elseif ($isFull)
-                                <a href="{{ route('webinars.show', $webinar['slug']) }}" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-warm-gold hover:text-on-warm-gold transition-colors duration-state-change shrink-0">
+                                <a href="{{ route('webinars.show', $webinar->slug) }}" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-warm-gold hover:text-on-warm-gold transition-colors duration-state-change shrink-0">
                                     <span>Lihat Detail</span>
                                 </a>
                             @else
-                                <a href="{{ route('webinars.show', $webinar['slug']) }}" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-surface text-light-primary border border-light-outline-variant font-label text-label-lg hover:border-warm-gold transition-colors duration-state-change shrink-0">
+                                <a href="{{ route('webinars.show', $webinar->slug) }}" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-surface text-light-primary border border-light-outline-variant font-label text-label-lg hover:border-warm-gold transition-colors duration-state-change shrink-0">
                                     <span>Lihat Ringkasan</span>
                                 </a>
                             @endif
@@ -123,6 +123,9 @@
                 @endforelse
             </div>
 
+            @php
+                $januaryWebinars = $webinars->filter(fn ($item) => $item->date_carbon->year === 2027 && $item->date_carbon->month === 1);
+            @endphp
             <aside class="lg:col-span-4 flex flex-col gap-6">
                 <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
                     <div class="flex items-center justify-between pb-3 border-b border-warm-gold/40">
@@ -133,51 +136,31 @@
                         <span>Sn</span><span>Sl</span><span>Rb</span><span>Km</span><span>Jm</span><span>Sb</span><span>Mg</span>
                     </div>
                     <div class="grid grid-cols-7 gap-1 text-center font-mono text-mono-md tabular-nums">
-                        <span class="py-1.5 text-light-on-surface-variant">28</span>
-                        <span class="py-1.5 text-light-on-surface-variant">29</span>
-                        <span class="py-1.5 text-light-on-surface-variant">30</span>
-                        <span class="py-1.5 text-light-on-surface-variant">31</span>
-                        <span class="py-1.5 text-light-on-surface">1</span>
-                        <span class="py-1.5 text-light-on-surface">2</span>
-                        <span class="py-1.5 text-light-on-surface">3</span>
-                        <span class="py-1.5 text-light-on-surface">4</span>
-                        <span class="py-1.5 text-light-on-surface">5</span>
-                        <span class="py-1.5 text-light-on-surface">6</span>
-                        <span class="py-1.5 text-light-on-surface">7</span>
-                        <span class="py-1.5 text-light-on-surface">8</span>
-                        <span class="py-1.5 text-light-on-surface">9</span>
-                        <span class="py-1.5 text-light-on-surface">10</span>
-                        <span class="py-1.5 text-light-on-surface">11</span>
-                        <span class="py-1.5 text-light-on-surface">12</span>
-                        <span class="py-1.5 text-light-on-surface">13</span>
-                        <span class="py-1.5 text-light-on-surface">14</span>
-                        <span class="py-1.5 text-light-on-surface">15</span>
-                        <a href="{{ route('webinars.show', 'simposium-nasional-kardiologi-klinis') }}" class="py-1.5 rounded bg-warm-gold text-on-warm-gold font-semibold" title="Simposium Nasional Kardiologi Klinis">16</a>
-                        <span class="py-1.5 text-light-on-surface">17</span>
-                        <span class="py-1.5 text-light-on-surface">18</span>
-                        <span class="py-1.5 text-light-on-surface">19</span>
-                        <span class="py-1.5 text-light-on-surface">20</span>
-                        <span class="py-1.5 text-light-on-surface">21</span>
-                        <span class="py-1.5 text-light-on-surface">22</span>
-                        <span class="py-1.5 text-light-on-surface">23</span>
-                        <span class="py-1.5 text-light-on-surface">24</span>
-                        <span class="py-1.5 text-light-on-surface">25</span>
-                        <span class="py-1.5 text-light-on-surface">26</span>
-                        <a href="{{ route('webinars.show', 'kuliah-pakar-imunologi-tropis-dbd') }}" class="py-1.5 rounded bg-light-primary text-light-on-primary font-semibold" title="Kuliah Pakar Imunologi Tropis">27</a>
-                        <span class="py-1.5 text-light-on-surface">28</span>
-                        <span class="py-1.5 text-light-on-surface">29</span>
-                        <span class="py-1.5 text-light-on-surface">30</span>
-                        <span class="py-1.5 text-light-on-surface">31</span>
+                        @foreach (['28', '29', '30', '31'] as $day)
+                            <span class="py-1.5 text-light-on-surface-variant">{{ $day }}</span>
+                        @endforeach
+                        @for ($day = 1; $day <= 31; $day++)
+                            @php($dayWebinar = $januaryWebinars->first(fn ($item) => $item->date_carbon->day === $day))
+                            @if ($dayWebinar)
+                                <a href="{{ route('webinars.show', $dayWebinar->slug) }}"
+                                   class="py-1.5 rounded {{ $dayWebinar->status === 'dibuka' ? 'bg-warm-gold text-on-warm-gold' : 'bg-light-primary text-light-on-primary' }} font-semibold"
+                                   title="{{ $dayWebinar->title }}">{{ $day }}</a>
+                            @else
+                                <span class="py-1.5 text-light-on-surface">{{ $day }}</span>
+                            @endif
+                        @endfor
                     </div>
                     <div class="pt-3 border-t border-light-outline-variant flex flex-col gap-2">
-                        <div class="flex items-center gap-2">
-                            <span class="w-3 h-3 rounded-sm bg-warm-gold shrink-0"></span>
-                            <span class="font-body text-body-sm text-light-on-surface-variant">16 Jan: Simposium Kardiologi Klinis</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span class="w-3 h-3 rounded-sm bg-light-primary shrink-0"></span>
-                            <span class="font-body text-body-sm text-light-on-surface-variant">27 Jan: Kuliah Pakar Imunologi Tropis</span>
-                        </div>
+                        @forelse ($januaryWebinars as $item)
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-sm {{ $item->status === 'dibuka' ? 'bg-warm-gold' : 'bg-light-primary' }} shrink-0"></span>
+                                <a href="{{ route('webinars.show', $item->slug) }}" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">
+                                    {{ $item->date_carbon->translatedFormat('d M') }}: {{ $item->title }}
+                                </a>
+                            </div>
+                        @empty
+                            <p class="font-body text-body-sm text-light-on-surface-variant">Belum ada agenda pada bulan ini.</p>
+                        @endforelse
                     </div>
                 </div>
 
