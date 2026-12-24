@@ -1,6 +1,7 @@
 @php
     $menu = [
         ['label' => 'Dashboard', 'icon' => 'dashboard', 'url' => route('admin.dashboard'), 'active' => request()->routeIs('admin.dashboard')],
+        ['label' => 'Kelola Berita', 'icon' => 'edit_note', 'url' => route('admin.berita.index'), 'active' => request()->routeIs('admin.berita.*')],
         ['label' => 'Berita', 'icon' => 'article', 'url' => route('posts.index'), 'active' => request()->routeIs('posts.*')],
         ['label' => 'Webinar', 'icon' => 'calendar_month', 'url' => route('webinars.index'), 'active' => request()->routeIs('webinars.*')],
         ['label' => 'Peserta', 'icon' => 'groups', 'url' => route('admin.registrations'), 'active' => request()->routeIs('admin.registrations')],

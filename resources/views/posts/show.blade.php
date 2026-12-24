@@ -25,9 +25,9 @@
                     <p class="font-body text-body-md text-light-on-surface-variant">Oleh Humas FK UCM</p>
                 </div>
 
-                @if ($post->image)
+                @if ($post->image_url)
                     <div class="rounded-md overflow-hidden border border-light-outline-variant">
-                        <img src="{{ asset($post->image) }}" alt="{{ $post->title }}" class="w-full h-64 md:h-[420px] object-cover">
+                        <img src="{{ $post->image_url }}" alt="{{ $post->title }}" class="w-full h-64 md:h-[420px] object-cover">
                     </div>
                 @endif
 
