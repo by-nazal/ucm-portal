@@ -136,6 +136,48 @@ class PortalBackendTest extends TestCase
             ->assertSee((string) News::query()->count())
             ->assertSee((string) Webinar::query()->count())
             ->assertSee((string) WebinarRegistration::query()->count())
-            ->assertSee(WebinarRegistration::query()->with('webinar')->latest()->firstOrFail()->name);
+            ->assertSee(WebinarRegistration::query()->with('webinar')->latest()->firstOrFail()->name)
+            ->assertSee(route('admin.registrations'))
+            ->assertSee('Navigasi admin')
+            ->assertDontSee('Navigasi utama');
+    }
+
+    public function test_guest_is_redirected_from_registrations_page_to_login(): void
+    {
+        $this->get(route('admin.registrations'))
+            ->assertRedirect(route('login'));
+    }
+
+    public function test_registrations_page_paginates_all_participants(): void
+    {
+        $this->actingAs(\App\Models\User::query()->where('email', 'admin@ucm.ac.id')->firstOrFail());
+
+        $total = WebinarRegistration::query()->count();
+
+        $this->get(route('admin.registrations'))
+            ->assertOk()
+            ->assertSee('Daftar Peserta Webinar')
+            ->assertSee('Menampilkan 1–20 dari ' . $total . ' peserta')
+            ->assertSee(route('admin.registrations', ['page' => 2]))
+            ->assertSee('Navigasi admin')
+            ->assertDontSee('Navigasi utama');
+
+        $this->get(route('admin.registrations', ['page' => 2]))->assertOk();
+    }
+
+    public function test_registrations_page_can_be_searched_and_filtered_by_webinar(): void
+    {
+        $this->actingAs(\App\Models\User::query()->where('email', 'admin@ucm.ac.id')->firstOrFail());
+
+        $registration = WebinarRegistration::query()->with('webinar')->firstOrFail();
+
+        $this->get(route('admin.registrations', ['q' => $registration->email]))
+            ->assertOk()
+            ->assertSee($registration->name)
+            ->assertSee($registration->email);
+
+        $this->get(route('admin.registrations', ['webinar' => $registration->webinar_id]))
+            ->assertOk()
+            ->assertSee($registration->webinar->title);
     }
 }
