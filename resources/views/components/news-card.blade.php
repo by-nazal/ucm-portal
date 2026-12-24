@@ -1,4 +1,4 @@
-﻿@props(['post'])
+@props(['post'])
 
 <article class="flex flex-col h-full bg-light-surface border border-light-outline-variant rounded-md overflow-hidden">
     <a href="{{ route('posts.show', $post['slug']) }}" class="flex flex-col h-full hover:bg-light-surface-container-low transition-colors duration-state-change">
